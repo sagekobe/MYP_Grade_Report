@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="dark">
+<title>IB MYP 期末综合评估报告</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-card: #111111;
+    --bg-card-alt: #161616;
+    --bg-elevated: #1c1c1e;
+    --bg-hover: #222224;
+    --border-primary: rgba(255,255,255,0.08);
+    --border-secondary: rgba(255,255,255,0.04);
+    --text-primary: #f5f5f7;
+    --text-secondary: rgba(245,245,247,0.6);
+    --text-tertiary: rgba(245,245,247,0.35);
+    --accent-blue: #2997ff;
+    --accent-green: #30d158;
+    --accent-orange: #ff9f0a;
+    --accent-red: #ff453a;
+    --accent-purple: #bf5af2;
+    --accent-teal: #64d2ff;
+    --accent-pink: #ff375f;
+    --accent-indigo: #5e5ce6;
+    --accent-mint: #63e6be;
+    --accent-yellow: #ffd60a;
+    --glass-bg: rgba(255,255,255,0.03);
+    --glass-border: rgba(255,255,255,0.06);
+    --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.4);
+    --shadow-lg: 0 8px 48px rgba(0,0,0,0.5);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 20px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* ========== HEADER ========== */
+  .report-header {
+    position: relative;
+    padding: 60px 40px 50px;
+    background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%);
+    border-bottom: 1px solid var(--border-primary);
+    overflow: hidden;
+  }
+  .report-header::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(41,151,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .report-header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(191,90,242,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .school-identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .school-logo {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+    border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 700; color: #fff;
+    box-shadow: 0 4px 16px rgba(41,151,255,0.2);
+  }
+  .school-info h1 {
+    font-size: 18px; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .school-info p {
+    font-size: 12px; color: var(--text-secondary); letter-spacing: 1px;
+    text-transform: uppercase; margin-top: 2px;
+  }
+  .report-badge {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
+  }
+  .badge {
+    font-size: 11px; padding: 4px 12px;
+    border-radius: 20px; font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .badge-myp {
+    background: rgba(41,151,255,0.12); color: var(--accent-blue);
+    border: 1px solid rgba(41,151,255,0.2);
+  }
+  .badge-semester {
+    background: rgba(191,90,242,0.12); color: var(--accent-purple);
+    border: 1px solid rgba(191,90,242,0.2);
+  }
+
+  .student-info-bar {
+    max-width: 1200px; margin: 32px auto 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--border-primary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    position: relative; z-index: 1;
+  }
+  .info-item {
+    padding: 16px 20px;
+    background: var(--bg-elevated);
+  }
+  .info-item:first-child { border-radius: var(--radius-md) 0 0 var(--radius-md); }
+  .info-item:last-child { border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+  .info-label {
+    font-size: 11px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;
+  }
+  .info-value {
+    font-size: 15px; font-weight: 500;
+    display: none;
+  }
+  .info-input {
+    font-size: 15px; font-weight: 500;
+    font-family: inherit;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-primary);
+    width: 100%;
+    padding: 4px 0;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+  .info-input::placeholder {
+    color: var(--text-tertiary);
+    font-weight: 400;
+  }
+  .info-input:focus {
+    border-bottom-color: var(--accent-blue);
+  }
+
+  /* ========== NAVIGATION ========== */
+  .nav-tabs {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-primary);
+    padding: 0 40px;
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; gap: 0; overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    padding: 14px 20px;
+    font-size: 13px; font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    user-select: none;
+  }
+  .nav-tab:hover { color: var(--text-primary); }
+  .nav-tab.active {
+    color: var(--accent-blue);
+    border-bottom-color: var(--accent-blue);
+  }
+  .nav-tab .tab-icon {
+    margin-right: 6px; font-size: 14px;
+  }
+
+  /* ========== MAIN CONTENT ========== */
+  .main-content {
+    max-width: 1200px; margin: 0 auto;
+    padding: 32px 40px 80px;
+  }
+
+  .section {
+    margin-bottom: 48px;
+    animation: fadeInUp 0.5s ease both;
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+  .section-title {
+    font-size: 20px; font-weight: 600; letter-spacing: -0.3px;
+  }
+  .section-subtitle {
+    font-size: 12px; color: var(--text-tertiary); margin-top: 2px;
+  }
+
+  /* ========== OVERVIEW SUMMARY ========== */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .overview-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+  .overview-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .overview-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+  .overview-card:nth-child(1)::after { background: linear-gradient(90deg, var(--accent-blue), var(--accent-teal)); }
+  .overview-card:nth-child(2)::after { background: linear-gradient(90deg, var(--accent-green), var(--accent-mint)); }
+  .overview-card:nth-child(3)::after { background: linear-gradient(90deg, var(--accent-purple), var(--accent-pink)); }
+  .overview-card:nth-child(4)::after { background: linear-gradient(90deg, var(--accent-orange), var(--accent-yellow)); }
+
+  .overview-label {
+    font-size: 12px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .overview-value {
+    font-size: 36px; font-weight: 700;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .overview-desc {
+    font-size: 12px; color: var(--text-secondary); margin-top: 4px;
+  }
+
+  /* ========== SUBJECT CARDS ========== */
+  .subject-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .subject-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: all 0.3s ease;
+  }
+  .subject-card:hover {
+    border-color: rgba(255,255,255,0.12);
+    box-shadow: var(--shadow-md);
+  }
+  .subject-card-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border-secondary);
+  }
+  .subject-name-area {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .subject-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .subject-name {
+    font-size: 15px; font-weight: 600;
+  }
+  .subject-name-en {
+    font-size: 11px; color: var(--text-tertiary); margin-top: 1px;
+  }
+  .subject-score-badge {
+    display: flex; align-items: baseline; gap: 4px;
+  }
+  .score-myp {
+    font-size: 28px; font-weight: 700;
+    letter-spacing: -1px;
+  }
+  .score-myp-max {
+    font-size: 14px; color: var(--text-tertiary); font-weight: 400;
+  }
+
+  .subject-card-body {
+    padding: 16px 24px 20px;
+  }
+
+  .criteria-row {
+    display: flex; align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-secondary);
+  }
+  .criteria-row:last-child { border-bottom: none; }
+  .criteria-label {
+    font-size: 13px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .criteria-code {
+    font-size: 10px; font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.06);
+    color: var(--text-tertiary);
+  }
+  .criteria-value {
+    display: flex; align-items: center; gap: 12px;
+  }
+  .criteria-bar-wrap {
+    width: 80px; height: 4px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .criteria-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 1s ease;
+  }
+  .criteria-score {
+    font-size: 13px; font-weight: 600;
+    min-width: 28px; text-align: right;
+  }
+
+  .subject-meta {
+    display: flex; gap: 16px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-secondary);
+  }
+  .meta-chip {
+    font-size: 11px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 4px;
+  }
+  .meta-chip-value {
+    font-weight: 600; color: var(--text-primary);
+  }
+
+  /* ========== ATL SKILLS ========== */
+  .atl-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .atl-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 24px 20px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .atl-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,0.12);
+  }
+  .atl-icon {
+    font-size: 28px; margin-bottom: 12px;
+  }
+  .atl-name {
+    font-size: 13px; font-weight: 600; margin-bottom: 2px;
+  }
+  .atl-name-en {
+    font-size: 10px; color: var(--text-tertiary); margin-bottom: 16px;
+  }
+  .atl-ring {
+    width: 72px; height: 72px;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .atl-ring svg {
+    transform: rotate(-90deg);
+  }
+  .atl-ring-bg {
+    fill: none;
+    stroke: rgba(255,255,255,0.06);
+    stroke-width: 4;
+  }
+  .atl-ring-fill {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.5s ease;
+  }
+  .atl-ring-value {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 16px; font-weight: 700;
+  }
+  .atl-level {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+    display: inline-block;
+  }
+  .atl-sub-items {
+    margin-top: 14px;
+    text-align: left;
+  }
+  .atl-sub-item {
+    display: flex; justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 11px;
+    color: var(--text-secondary);
+    border-bottom: 1px solid var(--border-secondary);
+  }
+  .atl-sub-item:last-child { border: none; }
+  .atl-sub-score {
+    font-weight: 600; font-size: 11px;
+  }
+
+  /* ========== CP / SA ========== */
+  .cpsa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cpsa-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cpsa-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .cpsa-card.cp::before {
+    background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+  }
+  .cpsa-card.sa::before {
+    background: linear-gradient(90deg, var(--accent-green), var(--accent-teal));
+  }
+  .cpsa-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin-bottom: 12px;
+  }
+  .cpsa-tag.cp {
+    background: rgba(191,90,242,0.12);
+    color: var(--accent-purple);
+  }
+  .cpsa-tag.sa {
+    background: rgba(48,209,88,0.12);
+    color: var(--accent-green);
+  }
+  .cpsa-title {
+    font-size: 17px; font-weight: 600; margin-bottom: 6px;
+  }
+  .cpsa-desc {
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.7; margin-bottom: 20px;
+  }
+  .cpsa-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .cpsa-metric {
+    background: rgba(255,255,255,0.03);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+  }
+  .cpsa-metric-label {
+    font-size: 11px; color: var(--text-tertiary);
+    margin-bottom: 4px;
+  }
+  .cpsa-metric-value {
+    font-size: 18px; font-weight: 700;
+  }
+  .cpsa-objective-list {
+    margin-top: 16px;
+  }
+  .cpsa-objective {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-secondary);
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .cpsa-objective:last-child { border: none; }
+  .objective-check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; flex-shrink: 0;
+  }
+  .objective-check.done {
+    background: rgba(48,209,88,0.15);
+    color: var(--accent-green);
+  }
+  .objective-check.progress {
+    background: rgba(255,159,10,0.15);
+    color: var(--accent-orange);
+  }
+
+  /* ========== COMPETITION ========== */
+  .competition-list {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .competition-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-md);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+  }
+  .competition-item:hover {
+    border-color: rgba(255,255,255,0.12);
+  }
+  .comp-left {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .comp-icon {
+    width: 40px; height: 40px;
+    border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .comp-name {
+    font-size: 14px; font-weight: 600;
+  }
+  .comp-detail {
+    font-size: 12px; color: var(--text-secondary); margin-top: 2px;
+  }
+  .comp-right {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .comp-award {
+    font-size: 12px; font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 14px;
+  }
+  .award-gold {
+    background: rgba(255,214,10,0.1); color: var(--accent-yellow);
+    border: 1px solid rgba(255,214,10,0.2);
+  }
+  .award-silver {
+    background: rgba(174,174,178,0.1); color: #aeaeb2;
+    border: 1px solid rgba(174,174,178,0.2);
+  }
+  .award-bronze {
+    background: rgba(255,159,10,0.1); color: var(--accent-orange);
+    border: 1px solid rgba(255,159,10,0.2);
+  }
+  .award-merit {
+    background: rgba(41,151,255,0.1); color: var(--accent-blue);
+    border: 1px solid rgba(41,151,255,0.2);
+  }
+  .comp-date {
+    font-size: 11px; color: var(--text-tertiary); min-width: 80px; text-align: right;
+  }
+
+  /* ========== MORAL EDUCATION 德育 ========== */
+  .moral-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .moral-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: all 0.3s ease;
+  }
+  .moral-card:hover {
+    border-color: rgba(255,255,255,0.12);
+  }
+  .moral-header {
+    display: flex; justify-content: space-between;
+    align-items: flex-start; margin-bottom: 16px;
+  }
+  .moral-icon-title {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .moral-icon {
+    font-size: 20px;
+  }
+  .moral-title {
+    font-size: 14px; font-weight: 600;
+  }
+  .moral-grade {
+    font-size: 13px; font-weight: 600;
+    padding: 3px 12px; border-radius: 12px;
+  }
+  .grade-excellent {
+    background: rgba(48,209,88,0.12); color: var(--accent-green);
+  }
+  .grade-good {
+    background: rgba(41,151,255,0.12); color: var(--accent-blue);
+  }
+  .moral-items {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .moral-item {
+    display: flex; justify-content: space-between;
+    align-items: center;
+  }
+  .moral-item-label {
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .moral-stars {
+    display: flex; gap: 2px;
+  }
+  .star {
+    font-size: 12px;
+    color: var(--text-tertiary);
+  }
+  .star.filled {
+    color: var(--accent-yellow);
+  }
+
+  /* ========== TEACHER COMMENTS ========== */
+  .comment-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-primary);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .comment-section::before {
+    content: '"';
+    position: absolute;
+    top: 16px; left: 24px;
+    font-size: 64px;
+    color: rgba(255,255,255,0.04);
+    font-family: Georgia, serif;
+    line-height: 1;
+  }
+  .comment-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .comment-block {
+    padding: 20px;
+    background: rgba(255,255,255,0.02);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-secondary);
+  }
+  .comment-role {
+    font-size: 11px; color: var(--text-tertiary);
+    text-transform: uppercase; letter-spacing: 0.8px;
+    margin-bottom: 8px;
+  }
+  .comment-text {
+    font-size: 14px; color: var(--text-secondary);
+    line-height: 1.8;
+    font-style: italic;
+  }
+  .comment-author {
+    font-size: 12px; color: var(--text-tertiary);
+    margin-top: 12px; text-align: right;
+  }
+
+  /* ========== SIGNATURE ========== */
+  .signature-section {
+    margin-top: 48px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-primary);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .signature-block {
+    text-align: center;
+  }
+  .signature-line {
+    width: 100%;
+    height: 1px;
+    background: var(--border-primary);
+    margin-bottom: 8px;
+    margin-top: 48px;
+  }
+  .signature-label {
+    font-size: 12px; color: var(--text-tertiary);
+  }
+
+  /* ========== FOOTER ========== */
+  .report-footer {
+    max-width: 1200px; margin: 0 auto;
+    padding: 24px 40px 40px;
+    text-align: center;
+    border-top: 1px solid var(--border-primary);
+  }
+  .footer-text {
+    font-size: 11px; color: var(--text-tertiary);
+    line-height: 1.8;
+  }
+
+  /* ========== PDF DOWNLOAD BUTTON ========== */
+  .pdf-download-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 28px;
+    background: var(--accent-blue);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 24px rgba(41,151,255,0.35);
+    transition: all 0.3s ease;
+  }
+  .pdf-download-btn:hover {
+    background: #1a8aff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 32px rgba(41,151,255,0.45);
+  }
+  .pdf-download-btn:active {
+    transform: translateY(0);
+  }
+  .pdf-download-btn svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ============================================================
+     PRINT / PDF STYLES — window.print() 原生矢量输出
+     ============================================================ */
+  @media print {
+    /* ---------- 页面设置 ---------- */
+    @page {
+      size: A4 portrait;
+      margin: 15mm 12mm;
+    }
+
+    /* ---------- 全局：强制打印背景色 ---------- */
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+    }
+
+    html {
+      background: #000000 !important;
+    }
+
+    body {
+      background: #000000 !important;
+      color: #f5f5f7 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* ---------- 隐藏非打印元素 ---------- */
+    .nav-tabs,
+    .pdf-download-btn {
+      display: none !important;
+    }
+
+    /* ---------- 布局还原 ---------- */
+    .report-header {
+      background: linear-gradient(180deg, #0a0a0a 0%, #000000 100%) !important;
+      padding: 32px 24px 28px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .report-header::before,
+    .report-header::after {
+      display: none !important;
+    }
+
+    .header-top {
+      max-width: 100% !important;
+    }
+
+    .student-info-bar {
+      max-width: 100% !important;
+      display: grid !important;
+      grid-template-columns: repeat(6, 1fr) !important;
+      background: rgba(255,255,255,0.08) !important;
+    }
+
+    .info-item {
+      background: #1c1c1e !important;
+      padding: 12px 14px !important;
+    }
+
+    .info-input {
+      color: #f5f5f7 !important;
+      background: transparent !important;
+      border-bottom: 1px solid rgba(255,255,255,0.15) !important;
+    }
+
+    .main-content {
+      max-width: 100% !important;
+      padding: 20px 0 40px !important;
+    }
+
+    /* ---------- 动画关闭 ---------- */
+    .section {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+
+    /* ---------- 总览卡片 ---------- */
+    .overview-grid {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      gap: 12px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .overview-card {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .overview-card::after {
+      display: block !important;
+    }
+    .overview-value {
+      background: none !important;
+      -webkit-background-clip: unset !important;
+      -webkit-text-fill-color: #f5f5f7 !important;
+      color: #f5f5f7 !important;
+    }
+
+    /* ---------- 学科卡片 ---------- */
+    .subject-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      gap: 12px !important;
+    }
+    .subject-card {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .subject-card-header {
+      border-bottom: 1px solid rgba(255,255,255,0.04) !important;
+    }
+    .criteria-bar-wrap {
+      background: rgba(255,255,255,0.06) !important;
+    }
+    .criteria-code {
+      background: rgba(255,255,255,0.06) !important;
+    }
+
+    /* ---------- ATL 技能 ---------- */
+    .atl-grid {
+      display: grid !important;
+      grid-template-columns: repeat(5, 1fr) !important;
+      gap: 10px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .atl-card {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .atl-ring-bg {
+      stroke: rgba(255,255,255,0.06) !important;
+    }
+
+    /* ---------- CP / SA ---------- */
+    .cpsa-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+      gap: 12px !important;
+    }
+    .cpsa-card {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .cpsa-card.cp::before,
+    .cpsa-card.sa::before {
+      display: block !important;
+    }
+    .cpsa-metric {
+      background: rgba(255,255,255,0.03) !important;
+    }
+    .objective-check.done {
+      background: rgba(48,209,88,0.15) !important;
+    }
+    .objective-check.progress {
+      background: rgba(255,159,10,0.15) !important;
+    }
+
+    /* ---------- 竞赛 ---------- */
+    .competition-item {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .comp-icon {
+      background: rgba(255,255,255,0.05) !important;
+    }
+
+    /* ---------- 德育 ---------- */
+    .moral-grid {
+      display: grid !important;
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 12px !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .moral-card {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .grade-excellent {
+      background: rgba(48,209,88,0.12) !important;
+    }
+    .grade-good {
+      background: rgba(41,151,255,0.12) !important;
+    }
+
+    /* ---------- 教师评语 ---------- */
+    .comment-section {
+      background: #111111 !important;
+      border: 1px solid rgba(255,255,255,0.08) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .comment-grid {
+      display: grid !important;
+      grid-template-columns: 1fr 1fr !important;
+    }
+    .comment-block {
+      background: rgba(255,255,255,0.02) !important;
+      border: 1px solid rgba(255,255,255,0.04) !important;
+    }
+
+    /* ---------- 签名 ---------- */
+    .signature-section {
+      display: grid !important;
+      grid-template-columns: repeat(4, 1fr) !important;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+    }
+    .signature-line {
+      background: rgba(255,255,255,0.08) !important;
+    }
+
+    /* ---------- 页脚 ---------- */
+    .report-footer {
+      background: #000000 !important;
+      border-top: 1px solid rgba(255,255,255,0.08) !important;
+    }
+
+    /* ---------- 分页控制 ---------- */
+    .section-header {
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+    .section {
+      page-break-inside: auto;
+      break-inside: auto;
+    }
+
+    /* ---------- 各种标签/徽章的背景色 ---------- */
+    .badge-myp {
+      background: rgba(41,151,255,0.12) !important;
+      border: 1px solid rgba(41,151,255,0.2) !important;
+    }
+    .badge-semester {
+      background: rgba(191,90,242,0.12) !important;
+      border: 1px solid rgba(191,90,242,0.2) !important;
+    }
+    .section-icon {
+      -webkit-print-color-adjust: exact !important;
+    }
+    .school-logo {
+      background: linear-gradient(135deg, #2997ff, #bf5af2) !important;
+    }
+    .cpsa-tag.cp {
+      background: rgba(191,90,242,0.12) !important;
+    }
+    .cpsa-tag.sa {
+      background: rgba(48,209,88,0.12) !important;
+    }
+    .atl-level {
+      -webkit-print-color-adjust: exact !important;
+    }
+    .comp-award {
+      -webkit-print-color-adjust: exact !important;
+    }
+    .award-gold { background: rgba(255,214,10,0.1) !important; border: 1px solid rgba(255,214,10,0.2) !important; }
+    .award-silver { background: rgba(174,174,178,0.1) !important; border: 1px solid rgba(174,174,178,0.2) !important; }
+    .award-bronze { background: rgba(255,159,10,0.1) !important; border: 1px solid rgba(255,159,10,0.2) !important; }
+    .award-merit { background: rgba(41,151,255,0.1) !important; border: 1px solid rgba(41,151,255,0.2) !important; }
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .report-header { padding: 32px 20px 28px; }
+    .main-content { padding: 20px; }
+    .nav-tabs { padding: 0 20px; }
+    .overview-grid { grid-template-columns: repeat(2, 1fr); }
+    .subject-grid { grid-template-columns: 1fr; }
+    .atl-grid { grid-template-columns: repeat(2, 1fr); }
+    .cpsa-grid { grid-template-columns: 1fr; }
+    .moral-grid { grid-template-columns: 1fr; }
+    .comment-grid { grid-template-columns: 1fr; }
+    .signature-section { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ========== SUBJECT COLOR SYSTEM ========== */
+  .color-lang { color: var(--accent-blue); }
+  .bg-lang { background: rgba(41,151,255,0.1); }
+  .dot-lang { background: var(--accent-blue); }
+  .bar-lang { background: var(--accent-blue); }
+
+  .color-langacq { color: var(--accent-teal); }
+  .bg-langacq { background: rgba(100,210,255,0.1); }
+  .dot-langacq { background: var(--accent-teal); }
+  .bar-langacq { background: var(--accent-teal); }
+
+  .color-indiv { color: var(--accent-orange); }
+  .bg-indiv { background: rgba(255,159,10,0.1); }
+  .dot-indiv { background: var(--accent-orange); }
+  .bar-indiv { background: var(--accent-orange); }
+
+  .color-science { color: var(--accent-green); }
+  .bg-science { background: rgba(48,209,88,0.1); }
+  .dot-science { background: var(--accent-green); }
+  .bar-science { background: var(--accent-green); }
+
+  .color-math { color: var(--accent-purple); }
+  .bg-math { background: rgba(191,90,242,0.1); }
+  .dot-math { background: var(--accent-purple); }
+  .bar-math { background: var(--accent-purple); }
+
+  .color-arts { color: var(--accent-pink); }
+  .bg-arts { background: rgba(255,55,95,0.1); }
+  .dot-arts { background: var(--accent-pink); }
+  .bar-arts { background: var(--accent-pink); }
+
+  .color-design { color: var(--accent-indigo); }
+  .bg-design { background: rgba(94,92,230,0.1); }
+  .dot-design { background: var(--accent-indigo); }
+  .bar-design { background: var(--accent-indigo); }
+
+  .color-pe { color: var(--accent-mint); }
+  .bg-pe { background: rgba(99,230,190,0.1); }
+  .dot-pe { background: var(--accent-mint); }
+  .bar-pe { background: var(--accent-mint); }
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<header class="report-header">
+  <div class="header-top">
+    <div class="school-identity">
+      <div class="school-logo">IB</div>
+      <div class="school-info">
+        <h1>杭州橄榄树学校</h1>
+        <p>Olive Tree International Academy · IB World School</p>
+      </div>
+    </div>
+    <div class="report-badge">
+      <span class="badge badge-myp">IB MYP Programme</span>
+      <span class="badge badge-semester">2025-2026 第一学期</span>
+    </div>
+  </div>
+  <div class="student-info-bar">
+    <div class="info-item">
+      <div class="info-label">学生姓名</div>
+      <input class="info-input" type="text" placeholder="请输入学生姓名">
+    </div>
+    <div class="info-item">
+      <div class="info-label">Student ID</div>
+      <input class="info-input" type="text" placeholder="MYP-20XX-XXXX">
+    </div>
+    <div class="info-item">
+      <div class="info-label">年级 / 班级</div>
+      <input class="info-input" type="text" placeholder="如：MYP 3 (八年级) · 3班">
+    </div>
+    <div class="info-item">
+      <div class="info-label">班主任</div>
+      <input class="info-input" type="text" placeholder="请输入班主任姓名">
+    </div>
+    <div class="info-item">
+      <div class="info-label">出勤率</div>
+      <input class="info-input" type="text" placeholder="如：97.5%">
+    </div>
+    <div class="info-item">
+      <div class="info-label">报告日期</div>
+      <input class="info-input" type="date">
+    </div>
+  </div>
+</header>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav-tabs">
+  <div class="nav-inner">
+    <div class="nav-tab active" onclick="scrollToSection('overview')">
+      <span class="tab-icon">◎</span>总览
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('academics')">
+      <span class="tab-icon">◈</span>学科评估
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('atl')">
+      <span class="tab-icon">◆</span>ATL技能
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('cpsa')">
+      <span class="tab-icon">◉</span>CP / SA
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('competition')">
+      <span class="tab-icon">◇</span>学术竞赛
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('moral')">
+      <span class="tab-icon">○</span>德育表现
+    </div>
+    <div class="nav-tab" onclick="scrollToSection('comments')">
+      <span class="tab-icon">▷</span>教师评语
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== MAIN CONTENT ==================== -->
+<main class="main-content">
+
+  <!-- ===== OVERVIEW ===== -->
+  <section class="section" id="overview">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(41,151,255,0.1);">
+        <span style="color:var(--accent-blue);">◎</span>
+      </div>
+      <div>
+        <div class="section-title">学期总览</div>
+        <div class="section-subtitle">Semester Overview</div>
+      </div>
+    </div>
+    <div class="overview-grid">
+      <div class="overview-card">
+        <div class="overview-label">MYP 综合等级</div>
+        <div class="overview-value">6</div>
+        <div class="overview-desc">MYP Overall Grade (1-8)</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-label">学术成绩均分</div>
+        <div class="overview-value">91.3</div>
+        <div class="overview-desc">Academic Average Score</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-label">ATL 综合水平</div>
+        <div class="overview-value">A</div>
+        <div class="overview-desc">Approaches to Learning</div>
+      </div>
+      <div class="overview-card">
+        <div class="overview-label">综合素养评定</div>
+        <div class="overview-value">优</div>
+        <div class="overview-desc">Overall Development Rating</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACADEMIC SUBJECTS ===== -->
+  <section class="section" id="academics">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(191,90,242,0.1);">
+        <span style="color:var(--accent-purple);">◈</span>
+      </div>
+      <div>
+        <div class="section-title">学科评估</div>
+        <div class="section-subtitle">Subject Assessment · MYP Eight Subject Groups</div>
+      </div>
+    </div>
+    <div class="subject-grid">
+
+      <!-- 语言与文学 Language & Literature -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-lang"></div>
+            <div>
+              <div class="subject-name">语言与文学（语文）</div>
+              <div class="subject-name-en">Language & Literature (Chinese)</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-lang">7</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>分析 Analysing</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-lang" style="width:87.5%"></div></div>
+              <span class="criteria-score color-lang">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>组织 Organizing</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-lang" style="width:75%"></div></div>
+              <span class="criteria-score color-lang">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>创作 Producing text</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-lang" style="width:87.5%"></div></div>
+              <span class="criteria-score color-lang">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>运用语言 Using language</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-lang" style="width:75%"></div></div>
+              <span class="criteria-score color-lang">6/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">A</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">93</span></span>
+            <span class="meta-chip">课堂表现 <span class="meta-chip-value">优</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 语言习得 Language Acquisition -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-langacq"></div>
+            <div>
+              <div class="subject-name">语言习得（英语）</div>
+              <div class="subject-name-en">Language Acquisition (English)</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-langacq">6</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>听力 Comprehending spoken text</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-langacq" style="width:75%"></div></div>
+              <span class="criteria-score color-langacq">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>阅读 Comprehending written text</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-langacq" style="width:87.5%"></div></div>
+              <span class="criteria-score color-langacq">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>交流 Communicating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-langacq" style="width:62.5%"></div></div>
+              <span class="criteria-score color-langacq">5/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>运用语言 Using language</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-langacq" style="width:75%"></div></div>
+              <span class="criteria-score color-langacq">6/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">B+</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">88</span></span>
+            <span class="meta-chip">课堂表现 <span class="meta-chip-value">良</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 个体与社会 Individuals & Societies -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-indiv"></div>
+            <div>
+              <div class="subject-name">个体与社会（历史/地理）</div>
+              <div class="subject-name-en">Individuals & Societies</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-indiv">7</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>知识与理解 Knowing & understanding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-indiv" style="width:87.5%"></div></div>
+              <span class="criteria-score color-indiv">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>调查研究 Investigating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-indiv" style="width:75%"></div></div>
+              <span class="criteria-score color-indiv">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>交流 Communicating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-indiv" style="width:87.5%"></div></div>
+              <span class="criteria-score color-indiv">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>批判性思考 Thinking critically</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-indiv" style="width:87.5%"></div></div>
+              <span class="criteria-score color-indiv">7/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">A</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">94</span></span>
+            <span class="meta-chip">课堂表现 <span class="meta-chip-value">优</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 科学 Sciences -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-science"></div>
+            <div>
+              <div class="subject-name">科学（物理/化学/生物）</div>
+              <div class="subject-name-en">Sciences</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-science">6</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>知识与理解 Knowing & understanding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-science" style="width:75%"></div></div>
+              <span class="criteria-score color-science">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>探究与设计 Inquiring & designing</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-science" style="width:87.5%"></div></div>
+              <span class="criteria-score color-science">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>处理与评价 Processing & evaluating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-science" style="width:62.5%"></div></div>
+              <span class="criteria-score color-science">5/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>科学反思 Reflecting on science</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-science" style="width:75%"></div></div>
+              <span class="criteria-score color-science">6/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">B+</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">89</span></span>
+            <span class="meta-chip">实验操作 <span class="meta-chip-value">A</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 数学 Mathematics -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-math"></div>
+            <div>
+              <div class="subject-name">数学</div>
+              <div class="subject-name-en">Mathematics</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-math">7</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>知识与理解 Knowing & understanding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-math" style="width:87.5%"></div></div>
+              <span class="criteria-score color-math">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>模式探究 Investigating patterns</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-math" style="width:75%"></div></div>
+              <span class="criteria-score color-math">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>交流 Communicating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-math" style="width:87.5%"></div></div>
+              <span class="criteria-score color-math">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>数学应用 Applying maths in real life</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-math" style="width:100%"></div></div>
+              <span class="criteria-score color-math">8/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">A</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">95</span></span>
+            <span class="meta-chip">课堂表现 <span class="meta-chip-value">优</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 艺术 Arts -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-arts"></div>
+            <div>
+              <div class="subject-name">艺术（视觉艺术/音乐）</div>
+              <div class="subject-name-en">Arts (Visual Arts / Music)</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-arts">6</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>知识与理解 Knowing & understanding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-arts" style="width:75%"></div></div>
+              <span class="criteria-score color-arts">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>技能发展 Developing skills</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-arts" style="width:87.5%"></div></div>
+              <span class="criteria-score color-arts">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>创意思维 Thinking creatively</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-arts" style="width:75%"></div></div>
+              <span class="criteria-score color-arts">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>回应 Responding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-arts" style="width:62.5%"></div></div>
+              <span class="criteria-score color-arts">5/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">A-</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">87</span></span>
+            <span class="meta-chip">作品集 <span class="meta-chip-value">良</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 设计 Design -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-design"></div>
+            <div>
+              <div class="subject-name">设计（信息技术）</div>
+              <div class="subject-name-en">Design (Digital / Product)</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-design">7</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>探究与分析 Inquiring & analysing</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-design" style="width:87.5%"></div></div>
+              <span class="criteria-score color-design">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>发展想法 Developing ideas</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-design" style="width:87.5%"></div></div>
+              <span class="criteria-score color-design">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>创造方案 Creating the solution</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-design" style="width:75%"></div></div>
+              <span class="criteria-score color-design">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>评价 Evaluating</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-design" style="width:87.5%"></div></div>
+              <span class="criteria-score color-design">7/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时作业 <span class="meta-chip-value">A</span></span>
+            <span class="meta-chip">学术成绩 <span class="meta-chip-value">92</span></span>
+            <span class="meta-chip">项目实践 <span class="meta-chip-value">优</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 体育与健康教育 PHE -->
+      <div class="subject-card">
+        <div class="subject-card-header">
+          <div class="subject-name-area">
+            <div class="subject-dot dot-pe"></div>
+            <div>
+              <div class="subject-name">体育与健康教育</div>
+              <div class="subject-name-en">Physical & Health Education</div>
+            </div>
+          </div>
+          <div class="subject-score-badge">
+            <span class="score-myp color-pe">6</span>
+            <span class="score-myp-max">/ 8</span>
+          </div>
+        </div>
+        <div class="subject-card-body">
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">A</span>知识与理解 Knowing & understanding</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-pe" style="width:75%"></div></div>
+              <span class="criteria-score color-pe">6/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">B</span>计划表现 Planning for performance</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-pe" style="width:62.5%"></div></div>
+              <span class="criteria-score color-pe">5/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">C</span>应用与表现 Applying & performing</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-pe" style="width:87.5%"></div></div>
+              <span class="criteria-score color-pe">7/8</span>
+            </div>
+          </div>
+          <div class="criteria-row">
+            <span class="criteria-label"><span class="criteria-code">D</span>反思与改进 Reflecting & improving</span>
+            <div class="criteria-value">
+              <div class="criteria-bar-wrap"><div class="criteria-bar bar-pe" style="width:75%"></div></div>
+              <span class="criteria-score color-pe">6/8</span>
+            </div>
+          </div>
+          <div class="subject-meta">
+            <span class="meta-chip">平时表现 <span class="meta-chip-value">A</span></span>
+            <span class="meta-chip">体能测试 <span class="meta-chip-value">92</span></span>
+            <span class="meta-chip">运动精神 <span class="meta-chip-value">优</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ATL SKILLS ===== -->
+  <section class="section" id="atl">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(48,209,88,0.1);">
+        <span style="color:var(--accent-green);">◆</span>
+      </div>
+      <div>
+        <div class="section-title">ATL 学习方法技能</div>
+        <div class="section-subtitle">Approaches to Learning Skills</div>
+      </div>
+    </div>
+    <div class="atl-grid">
+
+      <!-- Thinking Skills -->
+      <div class="atl-card">
+        <div class="atl-icon">&#x1F9E0;</div>
+        <div class="atl-name">思维技能</div>
+        <div class="atl-name-en">Thinking Skills</div>
+        <div class="atl-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="atl-ring-bg" cx="36" cy="36" r="30"/>
+            <circle class="atl-ring-fill" cx="36" cy="36" r="30"
+              stroke="var(--accent-blue)"
+              stroke-dasharray="188.5"
+              stroke-dashoffset="23.6"/>
+          </svg>
+          <div class="atl-ring-value" style="color:var(--accent-blue)">A</div>
+        </div>
+        <div class="atl-level" style="background:rgba(41,151,255,0.1);color:var(--accent-blue);">优秀 Excellent</div>
+        <div class="atl-sub-items">
+          <div class="atl-sub-item"><span>批判性思维</span><span class="atl-sub-score" style="color:var(--accent-blue)">7/8</span></div>
+          <div class="atl-sub-item"><span>创造性思维</span><span class="atl-sub-score" style="color:var(--accent-blue)">7/8</span></div>
+          <div class="atl-sub-item"><span>知识迁移</span><span class="atl-sub-score" style="color:var(--accent-blue)">6/8</span></div>
+        </div>
+      </div>
+
+      <!-- Communication Skills -->
+      <div class="atl-card">
+        <div class="atl-icon">&#x1F4AC;</div>
+        <div class="atl-name">交流技能</div>
+        <div class="atl-name-en">Communication</div>
+        <div class="atl-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="atl-ring-bg" cx="36" cy="36" r="30"/>
+            <circle class="atl-ring-fill" cx="36" cy="36" r="30"
+              stroke="var(--accent-purple)"
+              stroke-dasharray="188.5"
+              stroke-dashoffset="47.1"/>
+          </svg>
+          <div class="atl-ring-value" style="color:var(--accent-purple)">B+</div>
+        </div>
+        <div class="atl-level" style="background:rgba(191,90,242,0.1);color:var(--accent-purple);">良好 Good</div>
+        <div class="atl-sub-items">
+          <div class="atl-sub-item"><span>口头表达</span><span class="atl-sub-score" style="color:var(--accent-purple)">6/8</span></div>
+          <div class="atl-sub-item"><span>书面表达</span><span class="atl-sub-score" style="color:var(--accent-purple)">7/8</span></div>
+          <div class="atl-sub-item"><span>信息素养</span><span class="atl-sub-score" style="color:var(--accent-purple)">5/8</span></div>
+        </div>
+      </div>
+
+      <!-- Social Skills -->
+      <div class="atl-card">
+        <div class="atl-icon">&#x1F91D;</div>
+        <div class="atl-name">社交技能</div>
+        <div class="atl-name-en">Social Skills</div>
+        <div class="atl-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="atl-ring-bg" cx="36" cy="36" r="30"/>
+            <circle class="atl-ring-fill" cx="36" cy="36" r="30"
+              stroke="var(--accent-green)"
+              stroke-dasharray="188.5"
+              stroke-dashoffset="23.6"/>
+          </svg>
+          <div class="atl-ring-value" style="color:var(--accent-green)">A</div>
+        </div>
+        <div class="atl-level" style="background:rgba(48,209,88,0.1);color:var(--accent-green);">优秀 Excellent</div>
+        <div class="atl-sub-items">
+          <div class="atl-sub-item"><span>团队协作</span><span class="atl-sub-score" style="color:var(--accent-green)">7/8</span></div>
+          <div class="atl-sub-item"><span>冲突解决</span><span class="atl-sub-score" style="color:var(--accent-green)">7/8</span></div>
+          <div class="atl-sub-item"><span>领导力</span><span class="atl-sub-score" style="color:var(--accent-green)">6/8</span></div>
+        </div>
+      </div>
+
+      <!-- Self-management Skills -->
+      <div class="atl-card">
+        <div class="atl-icon">&#x1F3AF;</div>
+        <div class="atl-name">自我管理技能</div>
+        <div class="atl-name-en">Self-Management</div>
+        <div class="atl-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="atl-ring-bg" cx="36" cy="36" r="30"/>
+            <circle class="atl-ring-fill" cx="36" cy="36" r="30"
+              stroke="var(--accent-orange)"
+              stroke-dasharray="188.5"
+              stroke-dashoffset="47.1"/>
+          </svg>
+          <div class="atl-ring-value" style="color:var(--accent-orange)">B+</div>
+        </div>
+        <div class="atl-level" style="background:rgba(255,159,10,0.1);color:var(--accent-orange);">良好 Good</div>
+        <div class="atl-sub-items">
+          <div class="atl-sub-item"><span>时间管理</span><span class="atl-sub-score" style="color:var(--accent-orange)">5/8</span></div>
+          <div class="atl-sub-item"><span>组织能力</span><span class="atl-sub-score" style="color:var(--accent-orange)">6/8</span></div>
+          <div class="atl-sub-item"><span>自我反思</span><span class="atl-sub-score" style="color:var(--accent-orange)">7/8</span></div>
+        </div>
+      </div>
+
+      <!-- Research Skills -->
+      <div class="atl-card">
+        <div class="atl-icon">&#x1F50D;</div>
+        <div class="atl-name">研究技能</div>
+        <div class="atl-name-en">Research Skills</div>
+        <div class="atl-ring">
+          <svg width="72" height="72" viewBox="0 0 72 72">
+            <circle class="atl-ring-bg" cx="36" cy="36" r="30"/>
+            <circle class="atl-ring-fill" cx="36" cy="36" r="30"
+              stroke="var(--accent-teal)"
+              stroke-dasharray="188.5"
+              stroke-dashoffset="23.6"/>
+          </svg>
+          <div class="atl-ring-value" style="color:var(--accent-teal)">A</div>
+        </div>
+        <div class="atl-level" style="background:rgba(100,210,255,0.1);color:var(--accent-teal);">优秀 Excellent</div>
+        <div class="atl-sub-items">
+          <div class="atl-sub-item"><span>信息检索</span><span class="atl-sub-score" style="color:var(--accent-teal)">7/8</span></div>
+          <div class="atl-sub-item"><span>媒体素养</span><span class="atl-sub-score" style="color:var(--accent-teal)">6/8</span></div>
+          <div class="atl-sub-item"><span>学术诚信</span><span class="atl-sub-score" style="color:var(--accent-teal)">8/8</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CP / SA ===== -->
+  <section class="section" id="cpsa">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(191,90,242,0.1);">
+        <span style="color:var(--accent-purple);">◉</span>
+      </div>
+      <div>
+        <div class="section-title">社区项目与服务行动</div>
+        <div class="section-subtitle">Community Project & Service as Action</div>
+      </div>
+    </div>
+    <div class="cpsa-grid">
+
+      <!-- Community Project -->
+      <div class="cpsa-card cp">
+        <span class="cpsa-tag cp">Community Project</span>
+        <div class="cpsa-title">社区环保行动计划</div>
+        <div class="cpsa-desc">
+          针对校园周边社区的垃圾分类现状进行调研，设计并实施了一套面向社区居民的环保教育方案，
+          包含宣传手册制作、社区工作坊和线上问卷调查。
+        </div>
+        <div class="cpsa-metrics">
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">项目阶段</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-purple);">实施中</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">MYP 等级</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-purple);">6 / 8</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">投入时长</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-purple);">42h</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">团队规模</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-purple);">4人</div>
+          </div>
+        </div>
+        <div class="cpsa-objective-list">
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>确定社区需求并制定调查方案</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>完成宣传手册设计与制作</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check progress">&#9679;</span>
+            <span>组织社区环保工作坊（进行中）</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check progress">&#9679;</span>
+            <span>撰写反思报告与成果展示</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service as Action -->
+      <div class="cpsa-card sa">
+        <span class="cpsa-tag sa">Service as Action</span>
+        <div class="cpsa-title">服务行动记录</div>
+        <div class="cpsa-desc">
+          本学期积极参与多项服务活动，涵盖校内志愿服务和社区公益行动，展现了良好的
+          社会责任感和公民意识。
+        </div>
+        <div class="cpsa-metrics">
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">服务总时长</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-green);">38h</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">活动数量</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-green);">6 项</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">学习成果</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-green);">达标</div>
+          </div>
+          <div class="cpsa-metric">
+            <div class="cpsa-metric-label">反思日志</div>
+            <div class="cpsa-metric-value" style="color:var(--accent-green);">6 篇</div>
+          </div>
+        </div>
+        <div class="cpsa-objective-list">
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>图书馆志愿者 — 累计12小时</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>社区敬老院探访 — 累计8小时</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>低年级学业辅导 — 累计10小时</span>
+          </div>
+          <div class="cpsa-objective">
+            <span class="objective-check done">&#10003;</span>
+            <span>校园环保巡查 — 累计8小时</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COMPETITION ===== -->
+  <section class="section" id="competition">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,214,10,0.1);">
+        <span style="color:var(--accent-yellow);">◇</span>
+      </div>
+      <div>
+        <div class="section-title">学术竞赛与课外活动</div>
+        <div class="section-subtitle">Academic Competitions & Extracurricular Activities</div>
+      </div>
+    </div>
+    <div class="competition-list">
+      <div class="competition-item">
+        <div class="comp-left">
+          <div class="comp-icon" style="background:rgba(255,214,10,0.1);">&#127942;</div>
+          <div>
+            <div class="comp-name">AMC 8 美国数学竞赛</div>
+            <div class="comp-detail">American Mathematics Competition 8</div>
+          </div>
+        </div>
+        <div class="comp-right">
+          <span class="comp-award award-gold">全球前5% · 金奖</span>
+          <span class="comp-date">2025.11</span>
+        </div>
+      </div>
+      <div class="competition-item">
+        <div class="comp-left">
+          <div class="comp-icon" style="background:rgba(48,209,88,0.1);">&#127793;</div>
+          <div>
+            <div class="comp-name">Brain Bee 脑科学大赛</div>
+            <div class="comp-detail">Regional Brain Bee Competition</div>
+          </div>
+        </div>
+        <div class="comp-right">
+          <span class="comp-award award-silver">区域赛银奖</span>
+          <span class="comp-date">2025.12</span>
+        </div>
+      </div>
+      <div class="competition-item">
+        <div class="comp-left">
+          <div class="comp-icon" style="background:rgba(41,151,255,0.1);">&#128218;</div>
+          <div>
+            <div class="comp-name">全国中学生英语演讲比赛</div>
+            <div class="comp-detail">National English Speech Competition</div>
+          </div>
+        </div>
+        <div class="comp-right">
+          <span class="comp-award award-bronze">省级三等奖</span>
+          <span class="comp-date">2025.10</span>
+        </div>
+      </div>
+      <div class="competition-item">
+        <div class="comp-left">
+          <div class="comp-icon" style="background:rgba(191,90,242,0.1);">&#127912;</div>
+          <div>
+            <div class="comp-name">校园艺术节 · 视觉艺术展</div>
+            <div class="comp-detail">School Arts Festival · Visual Arts Exhibition</div>
+          </div>
+        </div>
+        <div class="comp-right">
+          <span class="comp-award award-merit">最佳创意奖</span>
+          <span class="comp-date">2025.12</span>
+        </div>
+      </div>
+      <div class="competition-item">
+        <div class="comp-left">
+          <div class="comp-icon" style="background:rgba(99,230,190,0.1);">&#9917;</div>
+          <div>
+            <div class="comp-name">校际足球联赛</div>
+            <div class="comp-detail">Inter-school Football League · Team Captain</div>
+          </div>
+        </div>
+        <div class="comp-right">
+          <span class="comp-award award-silver">亚军 · 最佳球员</span>
+          <span class="comp-date">2025.11</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MORAL EDUCATION 德育 ===== -->
+  <section class="section" id="moral">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(255,159,10,0.1);">
+        <span style="color:var(--accent-orange);">○</span>
+      </div>
+      <div>
+        <div class="section-title">德育表现</div>
+        <div class="section-subtitle">Character & Moral Development</div>
+      </div>
+    </div>
+    <div class="moral-grid">
+      <div class="moral-card">
+        <div class="moral-header">
+          <div class="moral-icon-title">
+            <span class="moral-icon">&#9733;</span>
+            <span class="moral-title">品德修养</span>
+          </div>
+          <span class="moral-grade grade-excellent">优秀</span>
+        </div>
+        <div class="moral-items">
+          <div class="moral-item">
+            <span class="moral-item-label">诚实守信</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">尊师重道</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">责任担当</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="moral-card">
+        <div class="moral-header">
+          <div class="moral-icon-title">
+            <span class="moral-icon">&#127759;</span>
+            <span class="moral-title">公民素养</span>
+          </div>
+          <span class="moral-grade grade-excellent">优秀</span>
+        </div>
+        <div class="moral-items">
+          <div class="moral-item">
+            <span class="moral-item-label">遵规守纪</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">环保意识</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">国际视野</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="moral-card">
+        <div class="moral-header">
+          <div class="moral-icon-title">
+            <span class="moral-icon">&#128170;</span>
+            <span class="moral-title">身心健康</span>
+          </div>
+          <span class="moral-grade grade-good">良好</span>
+        </div>
+        <div class="moral-items">
+          <div class="moral-item">
+            <span class="moral-item-label">心理素质</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">体育锻炼</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+            </div>
+          </div>
+          <div class="moral-item">
+            <span class="moral-item-label">生活习惯</span>
+            <div class="moral-stars">
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star filled">&#9733;</span>
+              <span class="star">&#9733;</span>
+              <span class="star">&#9733;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEACHER COMMENTS ===== -->
+  <section class="section" id="comments">
+    <div class="section-header">
+      <div class="section-icon" style="background:rgba(100,210,255,0.1);">
+        <span style="color:var(--accent-teal);">▷</span>
+      </div>
+      <div>
+        <div class="section-title">教师评语</div>
+        <div class="section-subtitle">Teacher Comments</div>
+      </div>
+    </div>
+    <div class="comment-section">
+      <div class="comment-grid">
+        <div class="comment-block">
+          <div class="comment-role">班主任评语 · Homeroom Teacher</div>
+          <div class="comment-text">
+            明远同学本学期学习态度端正，在数学和科学领域展现出较强的探究精神和分析能力。社区项目中表现出色的领导力与团队合作意识。
+            建议在时间管理和口头表达方面继续加强。期待你在下学期持续进步，成为更加全面发展的IB学习者。
+          </div>
+          <div class="comment-author">—— 李芳老师</div>
+        </div>
+        <div class="comment-block">
+          <div class="comment-role">MYP 协调员评语 · MYP Coordinator</div>
+          <div class="comment-text">
+            Zhang Mingyuan has demonstrated strong academic performance across the MYP subject groups this semester. His engagement with the Community Project
+            shows genuine commitment to service learning. He consistently applies ATL skills, particularly in research and critical thinking.
+            Continue to develop communication skills and self-management for further growth.
+          </div>
+          <div class="comment-author">—— Mr. David Wilson, MYP Coordinator</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SIGNATURE ===== -->
+  <div class="signature-section">
+    <div class="signature-block">
+      <div class="signature-line"></div>
+      <div class="signature-label">班主任签名 Homeroom Teacher</div>
+    </div>
+    <div class="signature-block">
+      <div class="signature-line"></div>
+      <div class="signature-label">MYP协调员 MYP Coordinator</div>
+    </div>
+    <div class="signature-block">
+      <div class="signature-line"></div>
+      <div class="signature-label">校长签名 Principal</div>
+    </div>
+    <div class="signature-block">
+      <div class="signature-line"></div>
+      <div class="signature-label">家长签名 Parent / Guardian</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="report-footer">
+  <p class="footer-text">
+    本报告基于 IB Middle Years Programme 评估框架与国家课程标准综合编制<br>
+    This report is compiled based on the IB MYP assessment framework integrated with national curriculum standards<br>
+    未来国际学校 · Future International Academy · IB World School &copy; 2026
+  </p>
+</footer>
+
+<!-- ==================== SCRIPT ==================== -->
+<script>
+  // Smooth scroll navigation
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    // Update active tab
+    document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+  }
+
+  // Intersection Observer for active tab highlighting
+  const sections = document.querySelectorAll('.section');
+  const navTabs = document.querySelectorAll('.nav-tab');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navTabs.forEach(tab => {
+          tab.classList.remove('active');
+          if (tab.getAttribute('onclick') && tab.getAttribute('onclick').includes(id)) {
+            tab.classList.add('active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.3, rootMargin: '-60px 0px -40% 0px' });
+
+  sections.forEach(section => observer.observe(section));
+</script>
+
+<!-- PDF Download Button -->
+<button class="pdf-download-btn" onclick="downloadPDF()" id="pdfBtn">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+  <span id="pdfBtnText">下载 PDF</span>
+</button>
+
+<script>
+  // 使用浏览器原生 window.print() 生成矢量 PDF
+  function downloadPDF() {
+    window.print();
+  }
+</script>
+</body>
+</html>
